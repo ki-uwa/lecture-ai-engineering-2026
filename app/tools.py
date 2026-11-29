@@ -70,10 +70,11 @@ def search_glossary(query: str) -> str:
 
 
 def get_lecture_summary(lecture: int) -> str:
-    """指定した回（1始まりの整数）の講義の要点を返す。
+    """指定した講義回の要点を返す。lectureは1始まりの整数。
 
-    「第3回では何を学ぶ？」のように、回の内容や関係を聞かれたときに使う。
+    講義の回数や内容を聞かれたときに使う。例: 「第2回では何を学ぶ？」
     """
+
     path = DATA_DIR / "lectures" / f"{lecture:02d}.md"
     if not path.exists():
         available = sorted(p.stem for p in (DATA_DIR / "lectures").glob("*.md"))
